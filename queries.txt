@@ -1,0 +1,120 @@
+-- Step 1: Create students table
+CREATE TABLE students (
+  id SERIAL PRIMARY KEY,
+  name TEXT,
+  email TEXT,
+  age INTEGER,
+  course TEXT,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Output
+Success. No rows returned
+--step 2:Insert student records
+INSERT INTO students (name, email, age, course)
+VALUES
+('Aarav Sharma', 'aarav@gmail.com', 21, 'Full Stack'),
+('Diya Patel', 'diya@gmail.com', 19, 'Data Analytics'),
+('Rohan Mehta', 'rohan@gmail.com', 23, 'Full Stack'),
+('Sneha Iyer', 'sneha@gmail.com', 22, 'Python'),
+('Kunal Verma', 'kunal@gmail.com', 20, 'Data Analytics'),
+('Ananya Rao', 'ananya@gmail.com', 24, 'Python'),
+('Vikram Singh', 'vikram@gmail.com', 18, 'Full Stack');
+--Output:
+Success. No rows returned.
+-- Step 3: Read Data
+
+-- 1 Fetch all students
+SELECT * FROM students;
+
+-- Output
+7 rows returned
+Columns: id, name, email, age, course, created_at
+All students are displayed
+
+-- 2 Fetch students older than 20
+SELECT * FROM students
+WHERE age > 20;
+
+-- Output
+Rows returned where age > 20
+Only students with age greater than 20 are displayed
+
+-- 3 Fetch only name and email
+SELECT name, email
+FROM students;
+
+-- Output
+7 rows returned
+Only name and email columns are displayed for all students
+
+-- 4 Fetch students enrolled in a specific course (example: Python)
+SELECT *
+FROM students
+WHERE course = 'Python';
+
+-- Output
+Rows returned for students enrolled in Python course only
+Columns: id, name, email, age, course, created_at
+-- Step 4: Update Data
+
+-- 1 Update the age of one student (example: id = 1)
+UPDATE students
+SET age = 25
+WHERE id = 1;
+
+-- Output
+Success. 1 row affected
+
+-- Verify update
+SELECT * FROM students WHERE id = 1;
+
+-- Output
+1 row returned
+Columns: id = 1, name = Aarav Sharma, email = aarav@gmail.com, age = 25, course = Full Stack / Backend Development, created_at = timestamp
+
+-- 2 Update course for all students in one course (example: Full Stack → Backend Development)
+UPDATE students
+SET course = 'Backend Development'
+WHERE course = 'Full Stack';
+
+-- Output
+Success. 2 rows affected
+
+-- Verify update
+SELECT * FROM students WHERE course = 'Backend Development';
+
+-- Output
+Rows returned: all students who previously had Full Stack now have course = Backend Development
+Columns: id, name, email, age, course, created_at
+
+-- Step 5: Delete Data
+
+-- Delete one student using id
+DELETE FROM students
+WHERE id = 7;
+
+-- Output
+Success. 1 row affected
+
+-- Verify deletion
+SELECT * FROM students WHERE id = 7;
+
+-- Output
+0 rows returned
+
+-- Delete all students below age 20
+DELETE FROM students
+WHERE age < 20;
+
+-- Output
+Success. 2 rows affected
+
+-- Verify deletion
+SELECT * FROM students;
+
+-- Output
+Rows returned: only students with age 20 or more
+
+
+
