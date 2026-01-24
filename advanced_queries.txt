@@ -1,0 +1,116 @@
+-- Advanced SQL Queries (Single Table: students)
+
+-- Step 2: Aggregate Queries
+
+-- 1. Count total number of students
+SELECT COUNT(*) AS total_students
+FROM students;
+
+-- Output:
+-- 5
+
+-- 2. Find the average age of students
+SELECT AVG(age) AS average_age
+FROM students;
+
+-- Output:
+-- 22.8000000000000000
+
+-- 3. Find minimum and maximum age
+SELECT MIN(age) AS min_age, MAX(age) AS max_age
+FROM students;
+
+-- Output:
+-- min_age:20;max_age:25
+
+-- 4. Count how many students are enrolled in each course
+SELECT course, COUNT(*) AS student_count
+FROM students
+GROUP BY course;
+
+-- Output:
+-- course               student_count
+--Data Analytics              1
+--Python                      2
+--Backend Development         2
+
+
+-- 5. Count students whose age is greater than 20
+SELECT COUNT(*) AS students_above_20
+FROM students
+WHERE age > 20;
+
+-- Output:
+-- 4
+
+-- Step 3: Grouping & Filtering
+
+-- 6. Display course-wise student count
+SELECT course, COUNT(*) AS student_count
+FROM students
+GROUP BY course;
+
+-- Output:
+-- course               student_count
+--Data Analytics              1
+--Python                      2
+--Backend Development         2
+
+-- 7. Display only courses where student count is greater than 1
+SELECT course, COUNT(*) AS student_count
+FROM students
+GROUP BY course
+HAVING COUNT(*) > 1;
+
+-- Output:
+-- course               student_count
+--Python                      2
+--Backend Development         2
+
+-- 8. Display courses sorted by highest student count first
+SELECT course, COUNT(*) AS student_count
+FROM students
+GROUP BY course
+ORDER BY student_count DESC;
+
+-- Output:
+-- course               student_count
+--Python                      2
+--Backend Development         2
+--Data Analytics              1
+
+
+-- Step 4: Ordering & Limiting
+
+-- 9. Fetch the latest 3 students based on created_at
+SELECT *
+FROM students
+ORDER BY created_at DESC
+LIMIT 3;
+
+-- Output:
+-- id  name            email           age    course        created_at
+--4    Sneha Iyer   sneha@gmail.com    22     Python     2026-01-22 13:54:31.379434
+--5    Kunal Verma  kunal@gmail.com    20     Data Analytics 2026-01-22 13:54:31.379434
+--6    Ananya Rao   ananya@gmail.com   24     Python     2026-01-22 13:54:31.379434
+-- 10. Fetch the top 5 oldest students
+SELECT *
+FROM students
+ORDER BY age DESC
+LIMIT 5;
+
+-- Output:
+--id  name            email           age    course              created_at
+--1   Aarav Sharma  aarav@gmail.com    25     Backend Development2026-01-22 13:54:31.379434
+--6    Ananya Rao   ananya@gmail.com   24     Python     2026-01-22 13:54:31.379434
+--3    Rohan Mehta  rohan@gmail.com    23     Backend Development2026-01-22 13:54:31.379434
+--4    Sneha Iyer   sneha@gmail.com    22     Python     2026-01-22 13:54:31.379434
+--5    Kunal Verma  kunal@gmail.com    20     Data Analytics 2026-01-22 13:54:31.379434
+
+-- 11. Fetch students enrolled in a specific course, sorted by age (descending)
+SELECT *
+FROM students
+WHERE course = 'Full Stack'
+ORDER BY age DESC;
+-- Output:
+-- Success. No rows returned
