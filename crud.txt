@@ -1,0 +1,199 @@
+SQL CRUD OPERATIONS WITH RELATIONSHIPS
+
+Objective:
+To design related tables and perform CRUD operations using SQL with proper foreign key relationships.
+
+STEP 1: CREATE TABLES WITH RELATIONSHIPS
+
+Question:
+Create two tables users and orders where one user can have many orders.
+
+SQL Input:
+
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE users (
+id SERIAL PRIMARY KEY,
+name TEXT,
+email TEXT,
+created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE orders (
+id SERIAL PRIMARY KEY,
+user_id INTEGER REFERENCES users(id),
+amount INTEGER,
+status TEXT,
+created_at TIMESTAMP DEFAULT NOW()
+);
+
+Output:
+Users and orders tables are created successfully with a foreign key relationship.
+
+STEP 2: INSERT DATA
+
+Question:
+Insert at least 5 users and 8–10 orders.
+
+SQL Input (Users):
+
+INSERT INTO users (name, email) VALUES
+('Aarav', 'aarav@gmail.com
+'),
+('Diya', 'diya@gmail.com
+'),
+('Rohan', 'rohan@gmail.com
+'),
+('Meera', 'meera@gmail.com
+'),
+('Kabir', 'kabir@gmail.com
+');
+
+Output:
+5 user records inserted successfully.
+
+SQL Input (Orders):
+
+INSERT INTO orders (user_id, amount, status) VALUES
+(1, 1200, 'placed'),
+(1, 800, 'delivered'),
+(2, 500, 'placed'),
+(2, 1500, 'cancelled'),
+(3, 700, 'placed'),
+(3, 900, 'delivered'),
+(3, 400, 'placed'),
+(4, 2000, 'placed'),
+(5, 650, 'delivered');
+
+Output:
+9 order records inserted successfully and linked to users.
+
+STEP 3: READ DATA
+
+Question:
+Fetch all users.
+
+SQL Input:
+SELECT * FROM users;
+
+Output:
+Displays all user records.
+
+Question:
+Fetch all orders.
+
+SQL Input:
+SELECT * FROM orders;
+
+Output:
+Displays all order records.
+
+Question:
+Fetch all orders for a specific user.
+
+SQL Input:
+SELECT * FROM orders WHERE user_id = 1;
+
+Output:
+Displays all orders belonging to user with ID 1.
+
+Question:
+Fetch users who have more than one order.
+
+SQL Input:
+
+SELECT users.id, users.name, COUNT(orders.id) AS order_count
+FROM users
+JOIN orders ON users.id = orders.user_id
+GROUP BY users.id
+HAVING COUNT(orders.id) > 1;
+
+Output:
+Displays users who placed more than one order.
+
+Question:
+Fetch total order amount per user.
+
+SQL Input:
+
+SELECT users.id, users.name, SUM(orders.amount) AS total_amount
+FROM users
+JOIN orders ON users.id = orders.user_id
+GROUP BY users.id;
+
+Output:
+Displays total order amount for each user.
+
+STEP 4: UPDATE DATA
+
+Question:
+Update email of one user.
+
+SQL Input:
+UPDATE users
+SET email = 'aarav_updated@gmail.com
+'
+WHERE id = 1;
+
+Output:
+User email updated successfully.
+
+Question:
+Update order status for a specific user.
+
+SQL Input:
+UPDATE orders
+SET status = 'delivered'
+WHERE user_id = 2;
+
+Output:
+Order status updated successfully.
+
+Question:
+Update order amount.
+
+SQL Input:
+UPDATE orders
+SET amount = 1800
+WHERE id = 1;
+
+Output:
+Order amount updated successfully.
+
+STEP 5: DELETE DATA
+
+Question:
+Delete one order using order ID.
+
+SQL Input:
+DELETE FROM orders WHERE id = 9;
+
+Output:
+Order deleted successfully.
+
+Question:
+Delete all orders of a specific user.
+
+SQL Input:
+DELETE FROM orders WHERE user_id = 4;
+
+Output:
+All orders of the specified user deleted successfully.
+
+Question:
+Attempt to delete a user with existing orders.
+
+SQL Input:
+DELETE FROM users WHERE id = 3;
+
+Output:
+Deletion failed due to foreign key constraint. User has existing orders.
+
+STEP 6: CONCEPTUAL QUESTION
+
+Question:
+Why should orders not be stored inside the users table?
+
+Answer:
+Orders should not be stored inside the users table because one user can have multiple orders. Storing them together causes data duplication, violates normalization principles, and reduces scalability.

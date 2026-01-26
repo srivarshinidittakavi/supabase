@@ -104,7 +104,7 @@ Orders
 
 ---
 
-## 3. Many-to-Many Relationship (M:N)
+3. Many-to-Many Relationship (M:N)
 
 ### Explanation
 
@@ -112,14 +112,14 @@ In a **many-to-many relationship**, multiple records in Table A can be related t
 
 Relational databases **cannot directly implement** M:N relationships, so a **junction (bridge) table** is used.
 
-### E-commerce Example
+E-commerce Example:
 
 **Orders ↔ Products**
 
 * One order can contain many products
 * One product can appear in many orders
 
-### Example Tables
+Example Tables:
 
 * `orders(order_id, customer_id, order_date)`
 * `products(product_id, name, price)`
@@ -127,7 +127,7 @@ Relational databases **cannot directly implement** M:N relationships, so a **jun
 
 `order_items` acts as the **junction table** and contains foreign keys referencing both `orders` and `products`.
 
-### Diagram
+Diagram:
 
 ```
 Orders        Order_Items        Products
@@ -140,7 +140,7 @@ Orders        Order_Items        Products
 
 ---
 
-## Summary
+Summary:
 
 | Relationship Type | Description                                                | E-commerce Example |
 | ----------------- | ---------------------------------------------------------- | ------------------ |
@@ -150,6 +150,6 @@ Orders        Order_Items        Products
 
 ---
 
-## Conclusion
+Conclusion:
 
 Database relationships are fundamental to designing scalable and efficient databases. In an e-commerce application, proper use of relationships ensures accurate order tracking, customer management, and product handling while maintaining data integrity and normalization.
